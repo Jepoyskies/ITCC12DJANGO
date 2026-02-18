@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Exam Project</title>
+    <style>
+        body { font-family: sans-serif; padding: 30px; background-color: #f4f4f4; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; text-align: center; }
+        .student-item { padding: 10px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; }
+        .student-item:last-child { border-bottom: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Student List</h1>
+        
+        <div class="list">
+            {% for student in students %}
+                <div class="student-item">
+                    <span><strong>{{ student.name }}</strong></span>
+                    <span>ID: {{ student.student_id }}</span>
+                </div>
+            {% empty %}
+                <p style="text-align:center;">No students added yet. <br> <small>Go to /admin to add some!</small></p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
